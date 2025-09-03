@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BSOD Replica</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #0a49a7;
+      font-family: "Segoe UI", sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    #body_ban{
+        position: absolute;
+        top: 0%;
+        left: 0%;
+        height: 110%;
+        width: 110%;
+        background: transparent;
+        border: none;
+        z-index: 1;
+    }
+
+    #penempatan {
+        position: absolute;
+        top: max(10vw, 8vw);
+        left: 3vw;
+        width: 90%;
+        height: 90%;
+    }
+
+    #link_windows {
+        color: white;
+    }
+
+    #icon {
+      position: absolute;
+      top: 0vw;
+      left: 5.3vw;
+      font-size: 6vw;
+    }
+
+    #message {
+      position: absolute;
+      top: 9vw;
+      left: 5.3vw;
+      font-size: 1.77vw;
+      width: 80%;
+      font-weight: 200;
+    }
+
+    #progress {
+      position: absolute;
+      top: 15.7vw;
+      left: 5.3vw;
+      font-size: 1.4vw;
+      font-weight: 200;
+    }
+
+    #qr_code {
+      position: absolute;
+      top: 21vw;
+      left: 5.3vw;
+      width: 7.35vw;
+      height: 7.35vw;
+      background: url('https://l.top4top.io/p_3424xw3420.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: none;
+      padding: 0;
+      font-weight: 200;
+    }
+
+    #info {
+      position: absolute;
+      top: 20.7vw;
+      left: 13.6vw;
+      font-size: 0.9vw;
+      width: 50%;
+      font-weight: 200;
+    }
+
+    #stop-code {
+      position: absolute;
+      top: 25.8vw;
+      left: 13.6vw;
+      font-size: 1vw;
+      width: 50%;
+      font-weight: 200;
+    }
+  </style>
+</head>
+<body>
+
+    <button id="body_ban"></button>
+
+    <div id="penempatan">
+  <div id="icon">:(</div>
+  <div id="message">
+    Your PC ran into a problem and needs to restart. We're <br> just collecting some error info, and then we'll restart for<br> you.
+  </div>
+
+  <p id="progress">0% complete</p>
+  <button id="qr_code"></button>
+
+  <div id="info">
+    For more information about this issue and possible fixes, visit https://www.windows.com/stopcode
+     </div>
+
+     <img src="">
+
+    <div id="stop-code">
+      If you call a support person, give them this info:<br>
+      Stop code: CRITICAL_PROCESS_DIED
+  </div>
+
+  </div>
+
+  <script>
+var progress = document.getElementById('progress')
+var body_ban = document.getElementById('body_ban')
+var penempatan = document.getElementById('penempatan')
+var timer = 0;
+
+setInterval(function() {
+    if (timer <= 99) {
+    timer += 1;
+    }
+
+    update();
+}, 2500)
+
+function update() {
+    progress.textContent = timer + '%' + ' complete';
+
+    if (timer === 100) {
+    timer = 0;
+    }
+}
+
+body_ban.addEventListener('mouseenter', function() {
+    body_ban.style.cursor = 'none';
+})
+
+
+  </script>
+</body>
+</html>
